@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>SM KINGDOM V1</title>
+    <style>
+        body { margin: 0; font-family: 'Segoe UI', sans-serif; background-color: #0d0d0d; color: white; text-align: center; }
+        .bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #0d0d0d; opacity: 0.95; z-index: -1; }
+        
+        /* شاشة التحميل مع شعار SM يدور ونيون */
+        #loader { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #000; z-index: 9999; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+        .spinner { width: 100px; height: 100px; border: 8px solid #1a1a1a; border-top: 8px solid #00ffcc; border-radius: 50%; animation: spin 1s linear infinite; box-shadow: 0 0 20px #00ffcc; display: flex; align-items: center; justify-content: center; color: #00ffcc; font-weight: bold; font-size: 24px; text-shadow: 0 0 10px #00ffcc; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        .content-text { font-size: 1.2em; line-height: 1.6; }
+        .header { font-size: 2em; padding: 20px; color: #00ffcc; text-shadow: 0 0 5px #00ffcc; }
+        .section { display: none; padding: 20px; }
+        .active { display: block; }
+        button { background: none; border: 1px solid #00ffcc; color: #00ffcc; padding: 12px 25px;
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>SM KINGDOM V1</title>
+    <style>
+        body { margin: 0; font-family: sans-serif; background-color: #0d0d0d; color: white; text-align: center; }
+        
+        /* شاشة التحميل */
+        #loader { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #0d0d0d; z-index: 9999; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+        .spinner { width: 60px; height: 60px; border: 5px solid #222; border-top: 5px solid #00ffcc; border-radius: 50%; animation: spin 1s linear infinite; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        /* الإعلان المتحرك */
+        .marquee-container { border: 2px solid #00ff00; padding: 10px; margin: 10px; overflow: hidden; white-space: nowrap; }
+        .marquee-text { color: white; display: inline-block; animation: marquee 15s linear infinite; }
+        @keyframes marquee { 0% { transform: translateX(100%); } 100% { transform: translateX(-100%); } }
+
+        .header { font-size: 2.5em; padding: 20px; color: #00ffcc; text-shadow: 0 0 10px #00ffcc; }
+        button { background: none; border: none; border-bottom: 2px solid #00ffcc; color: white; padding: 15px; margin: 10px; cursor: pointer; font-size: 1.2em; transition: 0.3s; }
+        button:hover { color: #00ffcc; }
+        input, textarea { background: #1a1a1a; border: none; border-bottom: 2px solid #00ffcc; color: white; padding: 15px; width: 80%; margin: 10px; }
+    </style>
+</head>
+<body>
+
+    <div id="loader">
+        <div class="spinner"></div>
+        <h2 style="color:#00ffcc;">جاري التحميل...</h2>
+    </div>
+
+    <!-- الإعلان المتحرك -->
+    <div class="marquee-container">
+        <div class="marquee-text">سيرفر SM KINGDOM V1 افضل سيرفر حياه واقعيه ورول بلاي ولدينا طموح عالي وكبير و الموقع والسيرفر مفتوح على مدار 24 ساعه يوميا بالاسبوع</div>
+    </div>
+
+    <div class="header">SM KINGDOM V1</div>
+    
+    <div id="home">
+        <h2 id="q-text">اضغط للبدء بالتقديم</h2>
+        <input type="text" id="answer" style="display:none;">
+        <textarea id="answer-area" style="display:none;"></textarea>
+        <button id="btn-next" onclick="nextStep()">بدء التقديم</button>
+    </div>
+
+    <script>
+        window.onload = () => { setTimeout(() => { document.getElementById('loader').style.display = 'none'; }, 2000); };
+
+        let step = 0;
+        let data = [];
+        const questions = [
+            "ما هو اسـمـك؟", "ما هو عـمـرك؟", "ما هو اسـم شخـصيتك؟", "ما هو عـمـر شـخـصـيـتـك؟",
+            "اكتب وصـفاً لشخصيتك (لا يقل عن 5 سطور)", "ما معنى VDM؟", "ما معنى RDM؟",
+            "كنت ماشي طبيعي ووقفك عسكري وطلب هويتك ورخصتك، وش تسوي؟",
+            "تحول الاستيقاف من مروري الى جنائي (اشتباه أو تعميم)، وش بتسوي؟",
+            "كنت ماشي وجوك ثلاث سيارات حدوك ورفعوا أسلحة عليك، وش بتسوي؟"
+        ];
+
+        function nextStep() {
+            let input = document.getElementById('answer');
+            let area = document.getElementById('answer-area');
+            let val = (step > 0) ? (step === 5 || step > 7 ? area.value : input.value) : "";
+            
+            if(step > 0) data.push(val);
+            
+            if(step < questions.length) {
+                document.getElementById('q-text').innerText = questions[step];
+                if(step === 4 || step > 6) { input.style.display = 'none'; area.style.display = 'block'; area.value = ''; }
+                else { area.style.display = 'none'; input.style.display = 'block'; input.value = ''; }
+                document.getElementById('btn-next').innerText = "التالي";
+                step++;
+            } else {
+                fetch('https://discord.com/api/webhooks/1508279388817457185/PVcx6Ws_2K5Xln9RqtH67AjeNDHRkze3edvP0TnXQmUpR2s0ZU97D9bq4R2hfOg__36Z', {
+                    method: 'POST', headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({content: "تقديم جديد: " + data.join(' | ')})
+                });
+                alert("تم إرسال التقديم بنجاح!");
+                location.reload();
+            }
+        }
+    </script>
+</body>
+</html>
